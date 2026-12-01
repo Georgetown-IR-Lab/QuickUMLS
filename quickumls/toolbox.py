@@ -91,7 +91,7 @@ def get_similarity(x, y, n, similarity_name):
     elif similarity_name == 'cosine':
         return intersec / numpy.sqrt(len(X) * len(Y))
     elif similarity_name == 'overlap':
-        return intersec
+        return intersec / min(len(X), len(Y))
     else:
         msg = 'Similarity {} not recognized'.format(similarity_name)
         raise TypeError(msg)
